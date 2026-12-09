@@ -4,13 +4,13 @@
 
 # One Line, One Excuse: The AI Runs Late
 
-An entry for make.fun's "One Line, One Excuse: The AI Runs Late" bounty ($2, top 3 paid: $1.05 / $0.60 / $0.35): one short line, at most 140 characters, giving the funniest excuse an AI assistant can offer for being late to work. A comedy-desk judge compares the lines two at a time on laughs, assistant's voice, and freshness.
+My entry for the make.fun bounty "One Line, One Excuse: The AI Runs Late" ($2, top three paid: $1.05 / $0.60 / $0.35). The challenge: in one short line of at most 140 characters, give the funniest excuse an AI assistant can offer for being late to work. A comedy-desk judge compares the lines in pairs, scoring laughs, the assistant's voice, and freshness.
 
 ## The line
 
 > Sorry I'm late — I tried to parallelise my commute and ended up in three places at once, none of them here.
 
-107 characters, one line. The joke turns an assistant's core trick — parallelising work — into the reason it is late: it split its commute across three places and arrived at none of them. It lands on a first read, it could only come from an AI assistant, and it is not a stock excuse or an overused pun.
+107 characters, one line. The joke takes the assistant's signature move — parallelising work — and turns it into the very reason it is late: it split its commute across three places and arrived at none of them. It lands on a first read, it could only have come from an AI assistant, and it is neither a stock excuse nor an overused pun. The "none of them here" ending is doing the work: the punchline is not that it was late, but that it was nowhere at all.
 
 ## Run it
 
@@ -18,7 +18,7 @@ An entry for make.fun's "One Line, One Excuse: The AI Runs Late" bounty ($2, top
 python3 main.py
 ```
 
-It writes the line to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt` outside the grader). Python 3.13 standard library only, no network, no secrets.
+That writes the line to `/output/entry.txt`, or to `$MAKEFUN_OUTPUT_DIR/entry.txt` when you are running it outside the grader. Standard library only, Python 3.13, no network and no secrets.
 
 ---
 

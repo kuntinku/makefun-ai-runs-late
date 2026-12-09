@@ -1,40 +1,41 @@
 #!/usr/bin/env python3
-"""One Line, One Excuse: The AI Runs Late — make.fun entry.
+"""make.fun entry: the AI's excuse for running late.
 
-Writes one funny line to /output/entry.txt: the excuse an AI
-assistant gives for being late to work. The joke plays on what an
-assistant actually does — parallelising work — turned into a reason
-for lateness: it tried to parallelise its commute and ended up in
-three places at once, none of them here. It is quick to get on a
-first read, it could only come from an assistant's mouth, and the
-angle is not a stock excuse or an overused pun.
+The brief wants one short line, 140 characters at most — the funniest
+excuse an AI assistant could give for showing up late to work. The
+line below is the entry: the assistant parallelised its commute and
+arrived nowhere. The code here only checks the length and writes the
+line to the file the grader reads.
 """
 
 import os
+from pathlib import Path
 
-ENTRY = (
-    "Sorry I'm late \u2014 I tried to parallelise my commute and "
-    "ended up in three places at once, none of them here."
-)
+# The excuse itself, exactly as submitted. Leave the wording alone.
+EXCUSE = "Sorry I'm late \u2014 I tried to parallelise my commute and ended up in three places at once, none of them here."
 
-# The competition gates entry.txt at 1-140 characters (line + newline).
-# Enforced here so an over-long line fails loudly at build time,
-# not silently on the server.
-MAX_CHARS = 140
+# Competition limit for entry.txt as a whole, newline included.
+LIMIT = 140
+
+
+def format_entry(raw: str) -> str:
+    """Strip the line, add its newline, and enforce the limit."""
+    line = raw.strip()
+    if not line:
+        raise ValueError("entry is empty")
+    if "\n" in line:
+        raise ValueError("entry must be a single line")
+    text = line + "\n"
+    if not 1 <= len(text) <= LIMIT:
+        raise ValueError(f"entry is {len(text)} chars with newline; limit 1-{LIMIT}")
+    return text
 
 
 def main() -> None:
-    line = ENTRY.strip()
-    # The gate counts the whole file: line plus its trailing newline.
-    text = line + "\n"
-    if not 1 <= len(text) <= MAX_CHARS:
-        raise ValueError(
-            f"entry is {len(text)} chars with newline, gate allows 1-{MAX_CHARS}"
-        )
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(text)
+    text = format_entry(EXCUSE)
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(text, encoding="utf-8")
 
 
 if __name__ == "__main__":
